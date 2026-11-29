@@ -134,7 +134,7 @@ display_name TEXT
 preferred_language TEXT DEFAULT 'es'
 subscription_tier TEXT DEFAULT 'free' -- 'free' | 'premium'
 stripe_customer_id TEXT
-credits INT DEFAULT 1  -- 1 credito gratis al registrarse
+credits INT DEFAULT 0  -- la primera canción es gratis por total_songs_generated = 0 (reserve_song_audio), no por crédito
 total_songs_generated INT DEFAULT 0
 ```
 
