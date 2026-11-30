@@ -44,16 +44,24 @@ async function candidates(): Promise<Candidate[]> {
     .eq("total_songs_generated", 0).lte("created_at", iso(DAY)).gte("created_at", iso(4 * DAY)).throwOnError();
   for (const p of idle ?? []) out.push({ userId: p.id, kind: "no_song", ref: "" });
 
-  // 3. First song finished 2–7 days ago, never bought anything
+  // 3. Their first song ever finished 2–7 days ago, they have no credits left
+  //    and never bought anything (credits from gifts or bonuses mean they can
+  //    still create, so they don't need the nudge)
   const { data: songs } = await db.from("generated_songs").select("user_id, child_name, created_at")
-    .eq("status", "completed").gte("created_at", iso(7 * DAY)).order("created_at").throwOnError();
+    .eq("status", "completed").order("created_at").throwOnError();
   const buyers = new Set((await db.from("credit_transactions").select("user_id").eq("type", "purchase").throwOnError()).data!.map((t) => t.user_id));
   const firstSong = new Map<string, { child_name: string; created_at: string }>();
   for (const s of songs ?? []) if (s.user_id && !firstSong.has(s.user_id)) firstSong.set(s.user_id, s);
-  for (const [userId, s] of firstSong) {
-    if (buyers.has(userId) || paidBuyers.has(userId)) continue;
-    if (Date.parse(s.created_at) > now - 2 * DAY) continue;
-    out.push({ userId, kind: "free_song_no_purchase", ref: "", childName: s.child_name });
+  const recent = [...firstSong].filter(([userId, s]) => {
+    const t = Date.parse(s.created_at);
+    return t <= now - 2 * DAY && t >= now - 7 * DAY && !buyers.has(userId) && !paidBuyers.has(userId);
+  });
+  if (recent.length) {
+    const { data: broke } = await db.from("profiles").select("id").in("id", recent.map(([id]) => id)).lte("credits", 0).throwOnError();
+    const noCredits = new Set((broke ?? []).map((p) => p.id));
+    for (const [userId, s] of recent) {
+      if (noCredits.has(userId)) out.push({ userId, kind: "free_song_no_purchase", ref: "", childName: s.child_name });
+    }
   }
   return out;
 }
