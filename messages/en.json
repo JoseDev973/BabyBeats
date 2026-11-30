@@ -506,5 +506,26 @@
     "heroNoteReturning": "You have {count, plural, =0 {0 credits} one {# credit} other {# credits}} left.",
     "howNoteReturning": "Takes about 2 minutes.",
     "ctaReturning": "Create another song"
+  },
+  "listen": {
+    "metaTitle": "Hear a song with their name",
+    "metaDescription": "Press play: this is how an AI-made song that sings your baby's name in every chorus sounds. The first one is free.",
+    "eyebrow": "Press play and listen",
+    "title": "This is how a song with their name sounds.",
+    "body": "This one is {name}'s. Your baby's will sing their name in every chorus.",
+    "kindsLabel": "Pick the moment",
+    "chipCuna": "For sleep",
+    "chipEdu": "For learning",
+    "chipJugar": "For play",
+    "tapHint": "Tap play to listen",
+    "formTitle": "What's your baby's name?",
+    "formLabel": "Your baby's name",
+    "formPlaceholder": "Type their name",
+    "formCta": "Create theirs for free",
+    "formCtaNamed": "Create {name}'s for free",
+    "formCtaReturning": "Create their song",
+    "formCtaNamedReturning": "Create {name}'s",
+    "formNote": "The first one is free. No card. Takes about 2 minutes.",
+    "formNoteReturning": "Takes about 2 minutes."
   }
 }

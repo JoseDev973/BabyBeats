@@ -13,6 +13,9 @@ import { track } from "@/lib/analytics";
 interface CreateWizardProps {
   credits: number;
   totalGenerated: number;
+  /** From the ad landing: start the single-song flow with the name already typed. */
+  initialName?: string;
+  initialTheme?: SongTheme;
 }
 
 const THEMES: { value: SongTheme; icon: typeof Moon; color: string }[] = [
@@ -48,23 +51,25 @@ type AlbumStep = "child" | "count" | "albumMode" | "albumCustom" | "albumConfirm
 export default function CreateWizard({
   credits,
   totalGenerated,
+  initialName = "",
+  initialTheme,
 }: CreateWizardProps) {
   const t = useTranslations("create");
   const router = useRouter();
   const locale = useLocale();
 
   // Mode
-  const [mode, setMode] = useState<Mode>("choose");
+  const [mode, setMode] = useState<Mode>(initialName ? "single" : "choose");
 
   // Shared
-  const [childName, setChildName] = useState("");
+  const [childName, setChildName] = useState(initialName);
   const [language, setLanguage] = useState(locale);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   // Single song state
   const [singleStep, setSingleStep] = useState<SingleStep>("child");
-  const [theme, setTheme] = useState<SongTheme>("lullaby");
+  const [theme, setTheme] = useState<SongTheme>(initialTheme ?? "lullaby");
   const [musicStyle, setMusicStyle] = useState("gentle");
   const [customPrompt, setCustomPrompt] = useState("");
   // The family's details are what make the lyrics personal: nudge once if skipped

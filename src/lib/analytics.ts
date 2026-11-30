@@ -22,6 +22,8 @@ const META_EVENTS: Record<string, string> = {
 
 const META_CUSTOM_EVENTS: Record<string, string> = {
   generate_song: "GenerateSong",
+  demo_play: "PlayDemo",
+  start_create: "StartCreate",
 };
 
 /**
