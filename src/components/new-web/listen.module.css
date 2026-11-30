@@ -1,0 +1,274 @@
+/* Ad landing (/escucha). Uses the tokens defined on .page in landing.module.css:
+   the first screen is the song, so the player is the biggest thing on it. */
+
+.hero {
+  position: relative;
+  background: var(--cream);
+  overflow: hidden;
+}
+.heroInner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 36px max(20px, env(safe-area-inset-left, 0px)) 48px;
+  display: grid;
+  gap: 22px;
+}
+.moon {
+  position: absolute;
+  top: 18px;
+  right: max(-40px, calc(50% - 520px));
+  width: clamp(120px, 22vw, 260px);
+  height: auto;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.intro {
+  display: grid;
+  gap: 12px;
+  max-width: 30ch;
+}
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(36px, 7vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.body {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+/* ── Song picker + player ─────────────────────────── */
+.stage {
+  display: grid;
+  gap: 14px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--rule);
+  border-radius: 999px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.chip:hover {
+  border-color: var(--violet);
+}
+.chipOn {
+  background: var(--lavender);
+  border-color: var(--action);
+  color: var(--action);
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 26px;
+  padding: 18px 20px;
+  box-shadow: 0 24px 44px -24px rgba(46, 35, 80, 0.5);
+  min-width: 0;
+}
+.bigPlay {
+  position: relative;
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--action);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 0 -1px var(--ink);
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.bigPlay:hover {
+  background: var(--action-hover);
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 -1px var(--ink);
+}
+.bigPlay svg {
+  width: 34px;
+  height: 34px;
+  fill: #fff;
+}
+/* A soft ring asks for the first tap; it stops once the song plays */
+.bigPlayIdle::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  animation: ring 1.8s ease-out infinite;
+}
+@keyframes ring {
+  from { transform: scale(0.92); opacity: 1; }
+  to { transform: scale(1.18); opacity: 0; }
+}
+.cardBody {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.cardTitle {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 21px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 36px;
+}
+.wave span {
+  flex: 1;
+  max-width: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+  transition: background 0.2s ease;
+}
+.wave .barOn {
+  background: var(--violet);
+}
+.lyrics {
+  margin: 0;
+  padding: 2px 4px 0;
+  display: grid;
+  gap: 2px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(22px, 4.6vw, 28px);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.lyricLine mark {
+  background: var(--mark);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0 6px;
+}
+
+/* ── Name form ────────────────────────────────────── */
+.form {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--rule);
+  scroll-margin-top: 90px;
+}
+.formTitle {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(24px, 4.4vw, 30px);
+  letter-spacing: -0.02em;
+}
+.formRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.input {
+  flex: 1 1 220px;
+  min-width: 0;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--rule);
+  border-radius: 999px;
+  padding: 13px 22px;
+}
+.input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--action);
+}
+.submit {
+  flex: 1 1 220px;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .heroInner {
+    padding-top: 24px;
+    gap: 18px;
+  }
+  .moon {
+    top: 10px;
+    right: -28px;
+    width: 120px;
+    opacity: 0.55;
+  }
+  .title {
+    font-size: 34px;
+  }
+  .body {
+    font-size: 17px;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 14px;
+    padding: 6px 11px;
+    white-space: nowrap;
+  }
+  .card {
+    gap: 14px;
+    padding: 14px 16px;
+  }
+  .bigPlay {
+    width: 72px;
+    height: 72px;
+  }
+  .bigPlay svg {
+    width: 30px;
+    height: 30px;
+  }
+  .cardTitle {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bigPlay,
+  .chip,
+  .wave span {
+    transition: none;
+  }
+  .bigPlay:hover {
+    transform: none;
+  }
+  .bigPlayIdle::after {
+    animation: none;
+  }
+}

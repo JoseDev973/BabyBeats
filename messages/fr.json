@@ -506,5 +506,26 @@
     "payWithStripe": "Payer par carte (Stripe)",
     "payWithMP": "Payer avec Mercado Pago",
     "backToPricing": "Retour aux tarifs"
+  },
+  "listen": {
+    "metaTitle": "Écoutez une chanson avec son prénom",
+    "metaDescription": "Appuyez sur play : voici une chanson créée par IA qui chante le prénom de votre bébé à chaque refrain. La première est gratuite.",
+    "eyebrow": "Appuyez sur play",
+    "title": "Voici une chanson avec son prénom.",
+    "body": "Celle-ci est pour {name}. Celle de votre bébé chantera son prénom à chaque refrain.",
+    "kindsLabel": "Choisissez le moment",
+    "chipCuna": "Pour dormir",
+    "chipEdu": "Pour apprendre",
+    "chipJugar": "Pour jouer",
+    "tapHint": "Appuyez sur play pour écouter",
+    "formTitle": "Comment s'appelle votre bébé ?",
+    "formLabel": "Prénom de votre bébé",
+    "formPlaceholder": "Écrivez son prénom",
+    "formCta": "Créer la sienne gratuitement",
+    "formCtaNamed": "Créer celle de {name} gratuitement",
+    "formCtaReturning": "Créer sa chanson",
+    "formCtaNamedReturning": "Créer celle de {name}",
+    "formNote": "La première est gratuite. Sans carte. Environ 2 minutes.",
+    "formNoteReturning": "Environ 2 minutes."
   }
 }

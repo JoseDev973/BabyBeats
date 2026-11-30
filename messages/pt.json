@@ -506,5 +506,26 @@
     "payWithStripe": "Pagar com cartão (Stripe)",
     "payWithMP": "Pagar com Mercado Pago",
     "backToPricing": "Voltar aos preços"
+  },
+  "listen": {
+    "metaTitle": "Ouça uma música com o nome do seu bebê",
+    "metaDescription": "Dê play: assim soa uma música feita com IA que canta o nome do seu bebê em cada refrão. A primeira é grátis.",
+    "eyebrow": "Dê play e ouça",
+    "title": "Assim soa uma música com o nome dele.",
+    "body": "Esta é a da {name}. A do seu bebê vai cantar o nome dele em cada refrão.",
+    "kindsLabel": "Escolha o momento",
+    "chipCuna": "Para dormir",
+    "chipEdu": "Para aprender",
+    "chipJugar": "Para brincar",
+    "tapHint": "Toque play para ouvir",
+    "formTitle": "Como se chama seu bebê?",
+    "formLabel": "Nome do seu bebê",
+    "formPlaceholder": "Escreva o nome",
+    "formCta": "Criar a dele grátis",
+    "formCtaNamed": "Criar a de {name} grátis",
+    "formCtaReturning": "Criar a música",
+    "formCtaNamedReturning": "Criar a de {name}",
+    "formNote": "A primeira é grátis. Sem cartão. Leva uns 2 minutos.",
+    "formNoteReturning": "Leva uns 2 minutos."
   }
 }
